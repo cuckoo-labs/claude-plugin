@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "cuckoo",
+  "description": "Cuckoo plugins for Claude",
+  "owner": {
+    "name": "Cuckoo Labs Inc.",
+    "url": "https://www.cuckoo.so/"
+  },
+  "plugins": [
+    {
+      "name": "cuckoo",
+      "source": "./",
+      "description": "Find Cuckoo meetings, read saved summaries and translations, and trace decisions back to the conversation.",
+      "category": "productivity"
+    }
+  ]
+}

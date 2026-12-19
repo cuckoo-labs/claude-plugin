@@ -1,8 +1,8 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "cuckoo",
-  "version": "1.0.0",
-  "description": "Find Cuckoo meetings, read saved summaries and translations, and trace decisions back to the conversation.",
+  "version": "1.1.0",
+  "description": "Catch up on Cuckoo meetings in your language. Compare decisions across teams and check original quotes alongside saved live translations.",
   "author": {
     "name": "Cuckoo Labs Inc.",
     "url": "https://www.cuckoo.so/"
@@ -13,7 +13,9 @@
     "meetings",
     "translation",
     "transcripts",
-    "summaries"
+    "summaries",
+    "action items",
+    "multilingual"
   ],
   "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://www.cuckoo.so/privacy",

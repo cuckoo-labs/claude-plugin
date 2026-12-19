@@ -10,7 +10,7 @@
     {
       "name": "cuckoo",
       "source": "./",
-      "description": "Find Cuckoo meetings, read saved summaries and translations, and trace decisions back to the conversation.",
+      "description": "Catch up on Cuckoo meetings in your language. Compare decisions across teams and check original quotes alongside saved live translations.",
       "category": "productivity"
     }
   ]

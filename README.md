@@ -1,65 +1,66 @@
 # Cuckoo for Claude
 
-Ask Claude about your [Cuckoo](https://www.cuckoo.so/) meetings: find past or
-upcoming meetings, read saved summaries in your language, see what a speaker
-said alongside the translation saved during the meeting, and compare
-decisions across meetings. Answers link back to the meeting and moment they
-came from. The connection is read-only.
+[Cuckoo](https://www.cuckoo.so/) translates meetings in real time. Use Claude
+to catch up in your language, compare decisions across teams, or read a
+speaker’s original words alongside the translation saved during the call.
+Follow the source links to check the conversation yourself.
 
-## What's included
+## Try it
 
-- `.mcp.json` connects Claude to the Cuckoo MCP server at
-  `https://mcp.cuckoo.so/mcp`. Claude signs you in through Cuckoo with OAuth
-  the first time a tool is used.
-- `skills/meetings` tells Claude which Cuckoo tool fits a question and how to
-  cite meetings and saved translations.
-- `skills/recap` adds `/cuckoo:recap [meeting title] [language]`, which
-  recaps decisions, action items and open questions from a meeting.
+- **Catch up across regions.** Which decisions from this month’s APAC meetings
+  changed after the global all-hands? Link to both discussions.
+- **Prepare for a follow-up.** What did the Japan team agree to in its latest
+  weekly sync? List owners and deadlines in Korean.
+- **Check the wording.** Did the speaker commit to Friday or suggest it? Show
+  the original Japanese and the saved English translation with a timestamp.
+- **Look ahead.** Which Cuckoo meetings do I have tomorrow?
 
-The plugin runs no local code. It only talks to the Cuckoo MCP server.
+## Install in Claude Code
 
-## Tools
+You’ll need a Cuckoo account with a paid plan. Run these commands in Claude Code.
 
-All tools are read-only.
-
-| Tool | What it does |
-| --- | --- |
-| `get_account_info` | Lists your workspaces and the default one. |
-| `list_meetings` | Finds past or upcoming meetings by title, participant or date. |
-| `get_meetings` | Reads details and saved summaries for up to ten meetings. |
-| `get_meeting_translation` | Reads original speech, speakers, timestamps and saved translations. |
-| `query_meetings` | Answers a question across past meetings with citations. |
-
-## Install
-
-In Claude Code:
-
-```
+```text
 /plugin marketplace add cuckoo-labs/claude-plugin
 /plugin install cuckoo@cuckoo
 ```
 
-Run `/mcp`, select `plugin:cuckoo:cuckoo` and sign in to Cuckoo. Then try:
+Run `/mcp`, select `plugin:cuckoo:cuckoo`, and sign in to Cuckoo through
+OAuth. Approve access in your browser. To check the connection, ask Claude
+which Cuckoo workspaces you can access.
 
-- What action items came out of my last Cuckoo meeting? Answer in Korean.
-- `/cuckoo:recap Harbor Review`
-- Compare the decisions in my last two project meetings and link to the
-  sources.
+## Skills
 
-## Data and privacy
+Ask in your own words or use a command.
 
-When Claude calls a tool, it sends the tool arguments (such as a meeting ID,
-a title filter, a language or your question) to Cuckoo with your OAuth token.
-Cuckoo returns only meetings the signed-in account can access. To answer
-`query_meetings`, Cuckoo processes the selected meeting records with a
-language model. Clerk, Cuckoo's sign-in provider, receives tool names,
-timing and outcomes for activity reporting, but not tool arguments or
-results. See the [privacy policy](https://www.cuckoo.so/privacy).
+| Command | What you get |
+| --- | --- |
+| `/cuckoo:catch-up` | A digest of this week’s meetings so far, grouped by topic. Try `/cuckoo:catch-up APAC meetings this month in Japanese`. |
+| `/cuckoo:recap` | Decisions, action items and open questions from your latest meeting. Try `/cuckoo:recap Japan Weekly Sync in Korean`. |
+| `/cuckoo:meetings` | Search, schedules and transcript lookups. Try `/cuckoo:meetings What did we say about pricing last week?` |
 
-## Requirements
+Each search covers one workspace. Name it in your request to switch from
+your last active workspace. Claude flags incomplete results and distinguishes
+translations it generates from those Cuckoo saved during the meeting.
 
-A Cuckoo account with a paid plan.
+## Access and privacy
 
-## Support
+The plugin connects to `https://mcp.cuckoo.so/mcp` through [`.mcp.json`](.mcp.json).
+It runs no local code. All five tools are read-only. The plugin cannot join
+calls, change sharing settings or edit meetings.
 
-[www.cuckoo.so/contact](https://www.cuckoo.so/contact)
+| Tool | What it reads |
+| --- | --- |
+| `get_account_info` | Available workspaces and the default workspace. |
+| `list_meetings` | Past and upcoming meetings, with title, recorded speaker and date filters. |
+| `get_meetings` | Details and saved summaries for up to ten meetings at a time. |
+| `get_meeting_translation` | Original speech, speakers, timestamps and saved translations for one meeting. |
+| `query_meetings` | Answers across past meetings with source references and coverage details. |
+
+Claude sends tool arguments such as meeting IDs, search terms, language or
+your question to Cuckoo with your OAuth token. Cuckoo returns only records
+your account can access. For `query_meetings`, Cuckoo processes the selected
+records with a language model. Clerk, Cuckoo’s sign-in provider, receives
+tool names, timing and outcomes for activity reporting. Tool arguments and
+results are excluded from those reports.
+
+[Privacy policy](https://www.cuckoo.so/privacy) · [Terms of service](https://www.cuckoo.so/terms) · [Contact support](https://www.cuckoo.so/contact)

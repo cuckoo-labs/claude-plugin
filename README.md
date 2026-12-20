@@ -1,13 +1,14 @@
 # Cuckoo for Claude
 
-[Cuckoo](https://www.cuckoo.so/) translates meetings in real time. Use Claude
-to catch up in your language, compare decisions across teams, or read a
-speaker’s original words alongside the translation saved during the call.
-Follow the source links to check the conversation yourself. You can also
-invite Cuckoo to translate your next call or one already in progress.
+Invite [Cuckoo](https://www.cuckoo.so/) to translate your next call or a meeting
+already in progress. Catch up on meetings in your language, compare decisions
+across teams, and check original quotes alongside saved translations.
+Follow the source links to check the conversation yourself.
 
 ## Try it
 
+- **Invite Cuckoo.** Can you make sure Cuckoo joins my next call with the Tokyo team?
+- **Choose languages.** Have Cuckoo translate tomorrow’s design review into English, Japanese, and Korean.
 - **Catch up across regions.** Which decisions from this month’s APAC meetings
   changed after the global all-hands? Link to both discussions.
 - **Prepare for a follow-up.** What did the Japan team agree to in its latest
@@ -15,9 +16,6 @@ invite Cuckoo to translate your next call or one already in progress.
 - **Check the wording.** Did the speaker commit to Friday or suggest it? Show
   the original Japanese and the saved English translation with a timestamp.
 - **Look ahead.** Which Cuckoo meetings do I have tomorrow?
-- **Invite Cuckoo.** Make sure Cuckoo joins my next call with the Tokyo team.
-- **Choose languages.** Add English, Japanese and Korean translation to
-  tomorrow’s design review.
 
 ## Install in Claude Code
 

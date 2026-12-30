@@ -5,6 +5,12 @@ already in progress. Catch up on meetings in your language, compare decisions
 across teams, and check original quotes alongside saved translations.
 Follow the source links to check the conversation yourself.
 
+## How others on the call are told
+
+When you invite Cuckoo to a call, it joins as a visible participant named
+“Cuckoo - Real-time AI translator” and records the call to translate it.
+It posts a message in the meeting chat saying Cuckoo is translating the meeting.
+
 ## Try it
 
 - **Invite Cuckoo.** Can you make sure Cuckoo joins my next call with the Tokyo team?

@@ -10,7 +10,7 @@
     {
       "name": "cuckoo",
       "source": "./",
-      "description": "Invite Cuckoo to translate your next call. Catch up on meetings in your language, compare decisions across teams, and check original quotes alongside saved translations.",
+      "description": "Invite Cuckoo to translate your next call. When you invite Cuckoo to a call, it joins as a visible participant named “Cuckoo - Real-time AI translator” and records the call to translate it. It posts a message in the meeting chat saying Cuckoo is translating the meeting. Catch up on meetings in your language, compare decisions across teams, and check original quotes alongside saved translations.",
       "category": "productivity"
     }
   ]

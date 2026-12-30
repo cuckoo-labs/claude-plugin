@@ -23,21 +23,14 @@ It posts a message in the meeting chat saying Cuckoo is translating the meeting.
   the original Japanese and the saved English translation with a timestamp.
 - **Look ahead.** Which Cuckoo meetings do I have tomorrow?
 
-## Install in Claude Code
+## Connect
 
-You’ll need a Cuckoo account with a paid plan. Run these commands in Claude Code.
+You’ll need a Cuckoo account with a paid plan. When Claude first connects to
+Cuckoo, sign in through your browser and approve access. To check the
+connection, ask Claude which Cuckoo workspaces you can access.
 
-```text
-/plugin marketplace add cuckoo-labs/claude-plugin
-/plugin install cuckoo@cuckoo
-```
-
-Run `/mcp`, select `plugin:cuckoo:cuckoo`, and sign in to Cuckoo through
-OAuth. Approve access in your browser. To check the connection, ask Claude
-which Cuckoo workspaces you can access.
-
-If you signed in before calendar support was added, reconnect through
-`/mcp` to grant calendar read and meeting write permissions. Existing
+If you signed in before calendar support was added, disconnect Cuckoo and sign
+in again to grant calendar read and meeting write permissions. Existing
 read-only connections can still search meeting records.
 
 ## Skills
@@ -57,7 +50,7 @@ translations it generates from those Cuckoo saved during the meeting.
 
 ## Access and privacy
 
-The plugin connects to `https://mcp.cuckoo.so/mcp` through [`.mcp.json`](.mcp.json).
+The plugin connects to Cuckoo’s hosted server at `https://mcp.cuckoo.so/mcp`.
 It runs no local code. Cuckoo can search synced Google and Outlook calendars.
 Connecting a calendar requires browser consent. A separate calendar connector
 can supply an event for a one-time booking. Cuckoo cannot edit the invitation,
@@ -83,7 +76,7 @@ selected and asks if it can’t find at least two.
 | `start_calendar_connection` | Start Google or Outlook authorization with calendar read and meeting write access. |
 | `enable_calendar_translation` | Schedule a bot or edit scheduled languages with both permissions. |
 
-Claude sends tool arguments to Cuckoo with your OAuth token. These may
+Claude sends tool arguments to Cuckoo under your Cuckoo sign-in. These may
 include meeting IDs, search terms, calendar details, conference links,
 languages or your question. Cuckoo returns only records your account can
 access. For `query_meetings`, Cuckoo processes the selected

@@ -25,7 +25,7 @@ follow-ups until the user switches.
   and cannot establish attendance or who was invited.
 - **Saved summaries** — Pass up to ten exact IDs from the selected meetings
   to `get_meetings` in `meeting_ids`. Request the answer language, check
-  `summary.language` and label any translation you make of a fallback summary.
+  the summary's `language` and label any translation you make of a fallback summary.
 - **Discussion or comparison** — Use `query_meetings` with a focused
   `question`. Select known meetings by ID or search with up to five literal
   `keywords` across titles, summaries, speech and translations. Include terms
